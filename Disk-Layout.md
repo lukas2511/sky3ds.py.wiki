@@ -19,7 +19,7 @@ Values are in 512 byte sectors (so multiply by 512 to get byte values)
 
 Slot headers are written sequentially. When deleting a rom the headers are moved to leave no gap.
 
-# Card-Version-1 Savegames
+# Card1 Savegames
 
 * Section: 0x100000 - 0x2000000
 * Slot Length: 0x100000
