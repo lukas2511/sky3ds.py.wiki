@@ -62,6 +62,6 @@ Structure:
 | 0x0040 | 0x0010 | "Unique" ID (Online Identifier)         |
 | 0x0050 | 0x0010 | "Unique" ID (Online Identifier)         |
 | 0x0060 | 0x0020 | Max-Padding                             |
-| 0x0080 | 0x0010 | Product Code + Zero-Padding             |
-| 0x0090 | 0x016e | Zero-Padding                            |
+| 0x0080 | 0x0100 | Product Code + Zero-Padding             |
+| 0x0180 | 0x007e | Zero-Padding                            |
 | 0x01fe | 0x0002 | CRC16 (0x000 - 0x1fe in template entry) |
