@@ -56,4 +56,12 @@ Structure:
 | 0x0008 | 0x0004 | EEPROM ID                               |
 | 0x000c | 0x0002 | CRC16 & 0xFFFF (0x1000 - 0x11FF of rom) |
 | 0x000e | 0x0002 | CRC16 (0x1000 - 0x11FF of rom)          |
-| 0x0010 | 0x0010 | "CTRIMAGE" + 0x00-padding               |
+| 0x0010 | 0x0010 | "CTRIMAGE" + Zero-Padding               |
+| 0x0020 | 0x0010 | ????                                    |
+| 0x0030 | 0x0010 | Zero-Padding                            |
+| 0x0040 | 0x0010 | "Unique" ID (Online Identifier)         |
+| 0x0050 | 0x0010 | "Unique" ID (Online Identifier)         |
+| 0x0060 | 0x0020 | Max-Padding                             |
+| 0x0080 | 0x0010 | Product Code + Zero-Padding             |
+| 0x0090 | 0x016e | Zero-Padding                            |
+| 0x01fe | 0x0002 | CRC16 (0x000 - 0x1fe in template entry) |
