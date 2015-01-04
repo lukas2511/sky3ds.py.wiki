@@ -19,7 +19,7 @@ Values are in 512 byte sectors (so multiply by 512 to get byte values)
 
 # Roms
 
-* Section: 0x2000000 - Last multiple of 0x2000000 bytes in total disk size
+* Section: 0x2000000 - End (Last multiple of 0x2000000 bytes in total disk size)
 
 Structure (only interesting stuff):
 
