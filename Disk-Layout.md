@@ -17,6 +17,18 @@ Decoding in Python:
 
 Values are in 512 byte sectors (so multiply by 512 to get byte values)
 
+# Savegames
+
+* Section: 0x100000 - 0x2000000
+* Slot Length: 0x100000
+* Slots: 31
+
+Structure:
+
+| Offset        | Length | Description |
+| ------------- | ------ | ----------- |
+| ????????????? | ?????? | ??????????? |
+
 # Roms
 
 * Section: 0x2000000 - End (or last multiple of 0x2000000 bytes in total disk size)
