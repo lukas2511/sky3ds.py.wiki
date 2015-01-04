@@ -42,3 +42,18 @@ Structure (main parts):
 | 0x1400+rom_start | 0x0200 | Data from template.txt        |
 | 0x1600+rom_start | 0x2a00 | Padding                       |
 | 0x4000+rom_start |        | Game Data                     |
+
+# Bytes from template.txt
+
+SHA1-Sum is from 0x200 bytes of the rom beginning at 0x1000 (includes some card information and NCCH header)
+
+Structure:
+
+| Offset | Length | Description                             |
+| ------ | ------ | --------------------------------------- |
+| 0x0000 | 0x0004 | Cart Crypto                             |
+| 0x0004 | 0x0004 | Cart ID                                 |
+| 0x0008 | 0x0004 | EEPROM ID                               |
+| 0x000a | 0x0002 | CRC16 & 0xFFFF (0x1000 - 0x11FF of rom) |
+| 0x000c | 0x0002 | CRC16 (0x1000 - 0x11FF of rom)          |
+| 0x000e | 0x0010 | "CTRIMAGE" + 0x00-padding               |
