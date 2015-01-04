@@ -21,10 +21,14 @@ Values are in 512 byte sectors (so multiply by 512 to get byte values)
 
 * Section: 0x2000000 - End (or last multiple of 0x2000000 bytes in total disk size)
 
-Structure (only interesting stuff):
+Structure (main parts):
 
 | Offset           | Length | Description                   |
 | ---------------- | ------ | ----------------------------- |
-| 0x0000+rom_start | 0x200  | NCSD Header                   |
-| 0x0200+rom_start | 0x100  | NCCH Header without Signature |
-| 0x1400+rom_start | 0x200  | Data from template.txt        |
+| 0x0000+rom_start | 0x0200 | NCSD Header                   |
+| 0x0200+rom_start | 0x0F00 | Card Info Header              |
+| 0x1100+rom_start | 0x0100 | NCCH Header without Signature |
+| 0x1200+rom_start | 0x0200 | Padding                       |
+| 0x1400+rom_start | 0x0200 | Data from template.txt        |
+| 0x1600+rom_start | 0x2a00 | Padding                       |
+| 0x4000+rom_start |        | Game Data                     |
