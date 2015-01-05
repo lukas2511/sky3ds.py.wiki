@@ -8,4 +8,4 @@ Loading Game
 
 # Slow Blinking
 
-?!?
+SD-Card Error?
