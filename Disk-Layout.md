@@ -19,13 +19,17 @@ Values are in 512 byte sectors (so multiply by 512 to get byte values)
 
 Slot headers are written sequentially. When deleting a rom the headers are moved to leave no gap.
 
-# Card1 Savegames
+# Card1 savegames
 
 * Section: 0x100000 - 0x2000000
 * Slot Length: 0x100000
 * Slots: 31
 
-Slot IDs seem to be the same as for position headers. There probably isn't any interesting data in the savegames.
+Slot IDs are the same as for position headers. There probably isn't any interesting data in the savegames, everything should be encrypted.
+
+# Card2 savegames
+
+Card2 savegames are written somewhere inside the rom area, but I didn't yet figure out how it decides where exactly it is to be stored.
 
 # Roms
 
