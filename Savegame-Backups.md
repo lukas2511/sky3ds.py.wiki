@@ -18,6 +18,6 @@
 | 0x12   | 0x1    | Zero-Padding                          |
 | 0x13   | 0x1    | Card Type (0x01)                      |
 | 0x14   | 0x4    | ????                                  |
-| 0x18   | 0x10   | Bytes from template.txt (Offset 0x40) |
+| 0x18   | 0x10   | "Unique" ID (Online Identifier)       |
 | 0x28   | 0x34   | Max-Padding                           |
 | 0x58   |        | Savegame data                         |
