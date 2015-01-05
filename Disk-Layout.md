@@ -2,7 +2,7 @@
 
 * Section: 0x00 - 0xF8
 * Slot Length: 0x8
-* Slots: 31
+* Slots: 31 (limited by start of savegames section)
 
 Structure:
 
@@ -22,14 +22,16 @@ Slot headers are written sequentially. When deleting a rom the headers are moved
 # Card1 savegames
 
 * Section: 0x100000 - 0x2000000
-* Slot Length: 0x100000
-* Slots: 31
+* Slot Length: 0x100000 (1MB)
+* Slots: 31 (limited by start of rom section and by inherited position-slot-limit)
 
 Slot IDs are the same as for position headers. There probably isn't any interesting data in the savegames, everything should be encrypted.
 
 # Card2 savegames
 
-Card2 savegames are written somewhere inside the rom area, but I didn't yet figure out how it decides where exactly it is to be stored.
+Card2 savegames are written inside the rom area. The start of the savegame is defined in the card info header. DiskWriter always dumps 10MB of savegame data, not sure if that is the actual length since most of it is max-padding.
+
+Again there probably isn't any interesting data inside the savegame (well, unless you somehow obtained the keys to de- and reencrypt the savegames from your 3ds).
 
 # Roms
 
