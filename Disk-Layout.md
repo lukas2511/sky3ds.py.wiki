@@ -19,6 +19,24 @@ Values are in 512 byte sectors (so multiply by 512 to get byte values)
 
 Slot headers are written sequentially. When deleting a rom the headers are moved to leave no gap.
 
+# Disk identifier
+
+* Section: 0x100 - 0x103
+
+| Offset        | Length | Description |
+| ------------- | ------ | ----------- |
+| 0x00          | 0x4    | "ROMS"      |
+
+Sky3DS probably won't recognize your sdcard if you erase this section
+
+This identifier limits the game count to 32, length of samegames section limits this further down to 31.
+
+# Fat Filesystem
+
+* Section: 0x8000 - 0x88000
+
+Contains ZIP-File with DiskWriter and template.txt. Not used by sky3ds itself, this is just software for your pc.
+
 # Card1 savegames
 
 * Section: 0x100000 - 0x2000000
