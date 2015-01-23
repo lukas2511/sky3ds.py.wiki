@@ -1,6 +1,6 @@
 # Position Headers
 
-* Section: 0x00 - 0xF8
+* Section: 0x00 - 0xF8 (in theory up to 0x100-1, but last slot is unused - for good reasons.)
 * Slot Length: 0x8
 * Slots: 31 (limited by start of savegames section)
 
@@ -39,7 +39,7 @@ Contains ZIP-File with DiskWriter and template.txt. Not used by sky3ds itself, t
 
 # Card1 savegames
 
-* Section: 0x100000 - 0x2000000
+* Section: 0x100000 - 0x2000000(-1)
 * Slot Length: 0x100000 (1MB)
 * Slots: 31 (limited by start of rom section and by inherited position-slot-limit)
 
