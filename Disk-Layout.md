@@ -2,7 +2,7 @@
 
 * Section: 0x00 - 0xF8 (in theory up to 0x100-1, but last slot is unused - for good reasons.)
 * Slot Length: 0x8
-* Slots: 31 (limited by start of savegames section)
+* Slots: 31 (limited by start of disk identifier and end of savegame section / start of roms section)
 
 Structure:
 
