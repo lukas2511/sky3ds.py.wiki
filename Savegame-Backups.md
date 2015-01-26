@@ -18,6 +18,6 @@
 | 0x08   | 0xa      | Product Code                                    |
 | 0x12   | 0x1      | Zero-Padding                                    |
 | 0x13   | 0x1      | Save Type (0x01)                                |
-| 0x14   | 0x4      | ???? (some kind of offset?)                     |
+| 0x14   | 0x4      | NAND save offset                                |
 | 0x18   | 0x40(?)  | "Unique" ID (Online Identifier) + Max-Padding   |
 | 0x58   | 0xa00000 | Savegame data (with Max-Padding at end)         |
