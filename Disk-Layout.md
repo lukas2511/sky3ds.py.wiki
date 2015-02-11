@@ -45,11 +45,15 @@ Contains ZIP-File with DiskWriter and template.txt. Not used by sky3ds itself, t
 
 Slot IDs are the same as for position headers. There probably isn't any interesting data in the savegames, everything should be encrypted.
 
+See [Savegame-Backups](https://github.com/lukas2511/sky3ds.py/wiki/Savegame-Backups) for more details
+
 # Card2 savegames
 
 Card2 savegames are written inside the rom area. The start of the savegame is defined in the card info header. DiskWriter always dumps 10MB of savegame data, not sure if that is the actual length since most of it is max-padding.
 
 Again there probably isn't any interesting data inside the savegame (well, unless you somehow obtained the keys to de- and reencrypt the savegames from your 3ds).
+
+See [Savegame-Backups](https://github.com/lukas2511/sky3ds.py/wiki/Savegame-Backups) for more details
 
 # Roms
 
@@ -73,20 +77,19 @@ SHA1-Sum is from 0x200 bytes of the rom beginning at 0x1000 (includes some card 
 
 Structure:
 
-| Offset | Length | Description                             |
-| ------ | ------ | --------------------------------------- |
-| 0x0000 | 0x0004 | Cart Crypto                             |
-| 0x0004 | 0x0004 | Cart ID                                 |
-| 0x0008 | 0x0004 | EEPROM ID                               |
-| 0x000c | 0x0002 | CRC16 & 0xFFFF (0x1000 - 0x11FF of rom) |
-| 0x000e | 0x0002 | CRC16 (0x1000 - 0x11FF of rom)          |
-| 0x0010 | 0x0010 | "CTRIMAGE" + Zero-Padding               |
-| 0x0020 | 0x0010 | ????                                    |
-| 0x0030 | 0x0010 | Zero-Padding                            |
-| 0x0040 | 0x0010 | "Unique" ID (Online Identifier)         |
-| 0x0050 | 0x0030 | Max-Padding                             |
-| 0x0080 | 0x0100 | Product Code + Zero-Padding             |
-| 0x0180 | 0x007e | Zero-Padding                            |
-| 0x01fe | 0x0002 | CRC16 (0x000 - 0x1fe in template entry) |
+| Offset | Length | Description                                     |
+| ------ | ------ | ----------------------------------------------- |
+| 0x0000 | 0x0004 | Cart Crypto                                     |
+| 0x0004 | 0x0004 | Cart ID                                         |
+| 0x0008 | 0x0004 | EEPROM ID                                       |
+| 0x000c | 0x0002 | CRC16 (0x1000 - 0x1200 of rom)                  |
+| 0x000e | 0x0002 | CRC16<<16|CRC16^0xffff (0x1000 - 0x1200 of rom) |
+| 0x0010 | 0x0010 | "CTRIMAGE" + Zero-Padding                       |
+| 0x0020 | 0x0010 | ???? (probably cryptographic hash...)           |
+| 0x0030 | 0x0010 | Zero-Padding                                    |
+| 0x0040 | 0x0040 | "Unique" ID (Online Identifier)                 |
+| 0x0080 | 0x0100 | Product Code + Zero-Padding                     |
+| 0x0180 | 0x007e | Zero-Padding                                    |
+| 0x01fe | 0x0002 | CRC16 (0x000 - 0x1fe in template entry)         |
 
-Note: Since the workaround for storing more than 10 games on sky3ds with red button includes to modify some bytes in this region I guess the CRC check has been disabled completely.
+At 0x0020 there are 16 byte that are not identified by now. Since everything in template.txt can be calculated from a rom backup with header data, and the sky3ds team states that they only need the first 0x4000 bytes from the backup of a game to create the template.txt entry, I guess it is some kind of cryptographic hash that locks out clones, but there is no clear evidence for that.
